@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Identificación de Mascota - Los Pipis Mascotas</title>
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+  <style>
+    :root {
+      --terracotta: #e58f65;
+      --terracotta-dark: #cf784e;
+      --terracotta-soft: rgba(229, 143, 101, 0.14);
+      --green: #61a86f;
+      --green-dark: #4f925c;
+      --yellow: #f9e784;
+      --yellow-dark: #edda71;
+      --cream: #f1e8b8;
+      --cream-bg: #f8f4df;
+      --brown: #584d3d;
+      --brown-muted: #7c705e;
+      --white: #ffffff;
+      --border-subtle: rgba(88, 77, 61, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--brown);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 410px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 28px;
+      box-shadow: 0 20px 40px -15px rgba(88, 77, 61, 0.16);
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .top-bar {
+      background-color: var(--terracotta);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid rgba(88, 77, 61, 0.08);
+    }
+
+    .brand-mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .brand-mini-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--terracotta);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(88, 77, 61, 0.16);
+      transition: transform 0.15s ease;
+    }
+
+    .brand-mini:active .brand-mini-icon {
+      transform: scale(0.95);
+    }
+
+    .brand-mini-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .profile-header {
+      padding: 24px 24px 18px;
+      text-align: center;
+    }
+
+    .paw-badge {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background-color: var(--terracotta-soft);
+      border: 2px solid rgba(229, 143, 101, 0.3);
+      color: var(--terracotta-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .paw-badge svg {
+      width: 40px;
+      height: 40px;
+    }
+
+    .pet-name {
+      font-size: clamp(1.85rem, 6vw, 2.3rem);
+      font-weight: 800;
+      color: var(--brown);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .message-card {
+      margin: 0 20px 20px;
+      padding: 16px 18px;
+      background-color: var(--cream-bg);
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    .message-text {
+      font-size: 0.96rem;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--brown);
+    }
+
+    .quick-action {
+      padding: 0 20px 24px;
+    }
+
+    .btn-gps {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: none;
+      background-color: var(--terracotta);
+      color: var(--white);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(229, 143, 101, 0.32);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-gps:hover {
+      background-color: var(--terracotta-dark);
+    }
+
+    .btn-gps:active {
+      transform: scale(0.98);
+    }
+
+    .contacts-section {
+      padding: 0 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-card {
+      border: 2px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 14px;
+      background-color: var(--white);
+    }
+
+    .contact-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+
+    .contact-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--brown);
+    }
+
+    .contact-role {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: var(--cream);
+      color: var(--brown);
+    }
+
+    .contact-role.alt {
+      background-color: var(--terracotta-soft);
+      color: var(--terracotta-dark);
+    }
+
+    .contact-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-action {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-action:active {
+      transform: scale(0.97);
+    }
+
+    .btn-wp {
+      background-color: var(--green);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(97, 168, 111, 0.25);
+    }
+
+    .btn-wp:hover {
+      background-color: var(--green-dark);
+    }
+
+    .btn-call {
+      background-color: var(--yellow);
+      color: var(--brown);
+      border: 1px solid rgba(88, 77, 61, 0.14);
+    }
+
+    .btn-call:hover {
+      background-color: var(--yellow-dark);
+    }
+
+    .btn-ig {
+      background-color: var(--terracotta-soft);
+      color: var(--terracotta-dark);
+      border: 1px solid rgba(229, 143, 101, 0.35);
+    }
+
+    .btn-ig:hover {
+      background-color: rgba(229, 143, 101, 0.22);
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .state-box {
+      padding: 40px 24px;
+      text-align: center;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3.5px solid var(--cream);
+      border-top-color: var(--terracotta);
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .state-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--brown);
+      margin-bottom: 6px;
+    }
+
+    .state-desc {
+      font-size: 0.9rem;
+      color: var(--brown-muted);
+      line-height: 1.5;
+    }
+
+    .error-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--brown-muted);
+    }
+
+    .footer-brand a {
+      color: var(--brown);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 2px solid var(--terracotta);
+      padding-bottom: 1px;
+    }
+
+    .footer-links {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(88, 77, 61, 0.12);
+      color: var(--brown);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .footer-pill:hover {
+      background-color: var(--white);
+    }
+
+    .footer-pill:active {
+      transform: scale(0.96);
+    }
+
+    .footer-pill svg {
+      width: 14px;
+      height: 14px;
+      color: var(--terracotta-dark);
+      flex-shrink: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 360px) {
+      .contact-buttons {
+        grid-template-columns: 1fr;
+      }
+      .profile-header {
+        padding: 20px 16px 14px;
+      }
+      .message-card,
+      .quick-action,
+      .contacts-section {
+        margin-left: 14px;
+        margin-right: 14px;
+        padding-left: 0;
+        padding-right: 0;
+      }
+      .message-card {
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <main class="card">
+      <div id="vista-cargando" class="state-box">
+        <div class="spinner"></div>
+        <p class="state-desc" style="font-weight: 600;">Cargando ficha de la mascota...</p>
+      </div>
+
+      <div id="vista-error" class="state-box hidden">
+        <div class="paw-badge" style="width: 64px; height: 64px; margin-bottom: 14px;">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="6.5" cy="9.5" r="2.2"/>
+            <circle cx="10.2" cy="6.2" r="2.2"/>
+            <circle cx="14.8" cy="6.2" r="2.2"/>
+            <circle cx="18.2" cy="9.8" r="2.1"/>
+            <path d="M12.2 11.2c-3.1 0-5.7 2.2-5.7 4.8 0 1.6 1.2 2.7 2.8 2.7 1.1 0 1.9-.4 2.9-.4s1.8.4 2.9.4c1.6 0 2.8-1.1 2.8-2.7 0-2.6-2.6-4.8-5.7-4.8z"/>
+          </svg>
+        </div>
+        <h2 class="state-title">Chapita no encontrada</h2>
+        <p class="state-desc">No encontramos una mascota asociada a este código. Si encontraste una mascota o necesitás ayuda, escribinos:</p>
+
+        <div class="error-actions">
+          <a id="btn-soporte-wp" class="btn-action btn-wp" href="https://wa.me/5493512540568" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>WhatsApp Los Pipis</span>
+          </a>
+
+          <a id="btn-soporte-ig" class="btn-action btn-ig" href="https://instagram.com/lospipis.mascotas" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>@lospipis.mascotas</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="vista-ficha" class="hidden">
+        <div class="top-bar">
+          <a class="brand-mini" href="https://lospipismascotas.mitiendanube.com" target="_blank" rel="noopener">
+            <span class="brand-mini-icon">
+              <img id="brand-logo" src="logo.jpg" alt="Los Pipis Mascotas" />
+            </span>
+          </a>
+        </div>
+
+        <header class="profile-header">
+          <div class="paw-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="6.5" cy="9.5" r="2.2"/>
+              <circle cx="10.2" cy="6.2" r="2.2"/>
+              <circle cx="14.8" cy="6.2" r="2.2"/>
+              <circle cx="18.2" cy="9.8" r="2.1"/>
+              <path d="M12.2 11.2c-3.1 0-5.7 2.2-5.7 4.8 0 1.6 1.2 2.7 2.8 2.7 1.1 0 1.9-.4 2.9-.4s1.8.4 2.9.4c1.6 0 2.8-1.1 2.8-2.7 0-2.6-2.6-4.8-5.7-4.8z"/>
+            </svg>
+          </div>
+          <h1 id="mascota-nombre" class="pet-name"></h1>
+        </header>
+
+        <section class="message-card">
+          <p id="mascota-mensaje" class="message-text"></p>
+        </section>
+
+        <section class="contacts-section">
+          <div id="bloque-humano1" class="contact-card hidden">
+            <div class="contact-header">
+              <span id="nombre-humano1" class="contact-name">Responsable</span>
+              <span class="contact-role">Contacto Principal</span>
+            </div>
+            <div class="contact-buttons">
+              <a id="btn-wp1" class="btn-action btn-wp" href="#" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                <span>WhatsApp</span>
+              </a>
+              <a id="btn-tel1" class="btn-action btn-call" href="#">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <span>Llamar</span>
+              </a>
+            </div>
+          </div>
+
+          <div id="bloque-humano2" class="contact-card hidden">
+            <div class="contact-header">
+              <span id="nombre-humano2" class="contact-name">Contacto alternativo</span>
+              <span class="contact-role alt">Contacto Alternativo</span>
+            </div>
+            <div class="contact-buttons">
+              <a id="btn-wp2" class="btn-action btn-wp" href="#" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                <span>WhatsApp</span>
+              </a>
+              <a id="btn-tel2" class="btn-action btn-call" href="#">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <span>Llamar</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <div id="bloque-gps" class="quick-action hidden">
+          <button id="btn-gps" class="btn-gps" type="button">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span id="txt-gps">Enviar ubicación actual por WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p class="footer-brand">
+        Chapita inteligente de <a href="https://lospipismascotas.mitiendanube.com" target="_blank" rel="noopener">Los Pipis Mascotas</a>
+      </p>
+      <div class="footer-links">
+        <a class="footer-pill" href="https://wa.me/5493512540568?text=%C2%A1Hola%20Los%20Pipis!%20Vi%20una%20de%20sus%20chapitas%20inteligentes%20y%20quiero%20consultar." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+        <a class="footer-pill" href="https://instagram.com/lospipis.mascotas" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>@lospipis.mascotas</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyoTjx5ndEq9PI9SYhM2u3IOMydavMw96wUuB2LLt7geP4aRcnAERQ9Vr9g-1vB-UDwqA/exec";
+    const SOPORTE_WHATSAPP = "5493512540568";
+    const SOPORTE_INSTAGRAM = "lospipis.mascotas";
+
+    const LOGO_FALLBACK = "data:image/svg+xml;utf8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+        <rect width="200" height="200" fill="#e58f65"/>
+        <g fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M80 78 L80 165"/>
+          <circle cx="108" cy="108" r="28"/>
+          <path d="M86 68 L94 42 L110 64"/>
+          <path d="M128 66 Q148 56 146 82 Q134 86 128 74"/>
+          <path d="M46 102 L64 106 M44 114 L64 114 M48 126 L65 121" stroke-width="5"/>
+        </g>
+      </svg>`
+    );
+
+    const logoEl = document.getElementById("brand-logo");
+    if (logoEl) {
+      logoEl.onerror = () => { logoEl.src = LOGO_FALLBACK; };
+    }
+
+    function limpiarTelefono(tel) {
+      return (tel || "").replace(/[^0-9]/g, "");
+    }
+
+    function configurarSoporteError(idBuscado) {
+      const telSoporte = limpiarTelefono(SOPORTE_WHATSAPP);
+      const btnSoporteWp = document.getElementById("btn-soporte-wp");
+      const btnSoporteIg = document.getElementById("btn-soporte-ig");
+
+      if (telSoporte) {
+        const textoSoporte = idBuscado
+          ? `¡Hola Los Pipis! Escaneé una chapita con el código "${idBuscado}" pero figura como no encontrada.`
+          : "¡Hola Los Pipis! Escaneé una chapita NFC pero figura como no encontrada.";
+        btnSoporteWp.href = `https://wa.me/${telSoporte}?text=${encodeURIComponent(textoSoporte)}`;
+      } else {
+        btnSoporteWp.classList.add("hidden");
+      }
+
+      if (SOPORTE_INSTAGRAM) {
+        btnSoporteIg.href = `https://instagram.com/${SOPORTE_INSTAGRAM.replace("@", "").trim()}`;
+      } else {
+        btnSoporteIg.classList.add("hidden");
+      }
+    }
+
+    let gpsListenerAgregado = false;
+
+    function renderizarFicha(data) {
+      const mascota = data.mascota || "Mascota";
+      const humano1 = data.humano1 || "";
+      const tel1 = limpiarTelefono(data.telefono1);
+      const humano2 = data.humano2 || "";
+      const tel2 = limpiarTelefono(data.telefono2);
+      const mensaje = data.mensaje || `¡Hola! Soy ${mascota}. Si me encontraste solo, por favor avisale a mi familia.`;
+
+      document.title = `${mascota} • Los Pipis Mascotas`;
+      document.getElementById("mascota-nombre").textContent = mascota;
+      document.getElementById("mascota-mensaje").textContent = mensaje;
+
+      if (tel1) {
+        document.getElementById("bloque-humano1").classList.remove("hidden");
+        document.getElementById("nombre-humano1").textContent = humano1 || "Responsable";
+
+        const saludo1 = humano1
+          ? `¡Hola ${humano1}! Escaneé la chapita de ${mascota} y lo encontré.`
+          : `¡Hola! Escaneé la chapita de ${mascota} y lo encontré.`;
+
+        document.getElementById("btn-wp1").href = `https://wa.me/${tel1}?text=${encodeURIComponent(saludo1)}`;
+        document.getElementById("btn-tel1").href = `tel:+${tel1}`;
+
+        if ("geolocation" in navigator) {
+          document.getElementById("bloque-gps").classList.remove("hidden");
+          const btnGps = document.getElementById("btn-gps");
+          const txtGps = document.getElementById("txt-gps");
+
+          if (!gpsListenerAgregado) {
+            gpsListenerAgregado = true;
+            btnGps.addEventListener("click", () => {
+              txtGps.textContent = "Obteniendo ubicación...";
+              navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                  const mapsUrl = `https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
+                  const msgGps = humano1
+                    ? `¡Hola ${humano1}! Encontré a ${mascota}. Esta es mi ubicación actual: ${mapsUrl}`
+                    : `¡Hola! Encontré a ${mascota}. Esta es mi ubicación actual: ${mapsUrl}`;
+                  txtGps.textContent = "Enviar ubicación actual por WhatsApp";
+                  window.open(`https://wa.me/${tel1}?text=${encodeURIComponent(msgGps)}`, "_blank");
+                },
+                () => {
+                  txtGps.textContent = "Enviar ubicación actual por WhatsApp";
+                  alert("No pudimos acceder a tu ubicación. Podés usar el botón de WhatsApp de arriba para escribirle.");
+                },
+                { enableHighAccuracy: true, timeout: 8000 }
+              );
+            });
+          }
+        }
+      } else {
+        document.getElementById("bloque-humano1").classList.add("hidden");
+        document.getElementById("bloque-gps").classList.add("hidden");
+      }
+
+      if (tel2) {
+        document.getElementById("bloque-humano2").classList.remove("hidden");
+        document.getElementById("nombre-humano2").textContent = humano2 || "Contacto alternativo";
+
+        const saludo2 = humano2
+          ? `¡Hola ${humano2}! Escaneé la chapita de ${mascota} y lo encontré.`
+          : `¡Hola! Escaneé la chapita de ${mascota} y lo encontré.`;
+
+        document.getElementById("btn-wp2").href = `https://wa.me/${tel2}?text=${encodeURIComponent(saludo2)}`;
+        document.getElementById("btn-tel2").href = `tel:+${tel2}`;
+      } else {
+        document.getElementById("bloque-humano2").classList.add("hidden");
+      }
+
+      document.getElementById("vista-cargando").classList.add("hidden");
+      document.getElementById("vista-error").classList.add("hidden");
+      document.getElementById("vista-ficha").classList.remove("hidden");
+    }
+
+    async function iniciarFicha() {
+      const params = new URLSearchParams(window.location.search);
+      const idBuscado = (params.get("id") || "").trim().toLowerCase();
+
+      const vistaCargando = document.getElementById("vista-cargando");
+      const vistaError = document.getElementById("vista-error");
+
+      configurarSoporteError(idBuscado);
+
+      if (!idBuscado || APPS_SCRIPT_URL.includes("PEGAR_AQUI")) {
+        vistaCargando.classList.add("hidden");
+        vistaError.classList.remove("hidden");
+        return;
+      }
+
+      const cacheKey = `pipis_ficha_${idBuscado}`;
+      const datosCacheados = localStorage.getItem(cacheKey);
+      let mostroCache = false;
+
+      if (datosCacheados) {
+        try {
+          renderizarFicha(JSON.parse(datosCacheados));
+          mostroCache = true;
+        } catch (e) {}
+      }
+
+      try {
+        const urlConsulta = `${APPS_SCRIPT_URL}?id=${encodeURIComponent(idBuscado)}`;
+        const response = await fetch(urlConsulta);
+        const data = await response.json();
+
+        if (!data.encontrado) {
+          localStorage.removeItem(cacheKey);
+          vistaCargando.classList.add("hidden");
+          document.getElementById("vista-ficha").classList.add("hidden");
+          vistaError.classList.remove("hidden");
+          return;
+        }
+
+        localStorage.setItem(cacheKey, JSON.stringify(data));
+        renderizarFicha(data);
+
+      } catch (error) {
+        console.error(error);
+        if (!mostroCache) {
+          vistaCargando.classList.add("hidden");
+          vistaError.classList.remove("hidden");
+        }
+      }
+    }
+
+    iniciarFicha();
+  </script>
+</body>
+</html>
